@@ -42,6 +42,8 @@ import {
   GEAP_COVID_INFLUENZA_EXAMS
 } from '../data/popsData';
 import { PORTAIS_CREDENCIAIS, PortalCredential } from '../data/portaisData';
+import { FluxoRemocaoPanel } from './FluxoRemocaoPanel';
+import { GuiaSadtPanel } from './GuiaSadtPanel';
 
 interface PopsPsViewerProps {
   onOpenAiWithPrompt?: (prompt: string) => void;
@@ -49,7 +51,7 @@ interface PopsPsViewerProps {
   initialPlanId?: string;
 }
 
-type PsActiveTab = 'atendimento' | 'exames' | 'token' | 'portal';
+type PsActiveTab = 'atendimento' | 'exames' | 'token' | 'portal' | 'remocao' | 'guia-sadt';
 
 export const PopsPsViewer: React.FC<PopsPsViewerProps> = ({
   onOpenAiWithPrompt,
@@ -182,6 +184,7 @@ export const PopsPsViewer: React.FC<PopsPsViewerProps> = ({
 
   const isCassi = selectedPlanId.toUpperCase().includes('CASSI') || planDisplayName.toUpperCase().includes('CASSI');
   const isServir = selectedPlanId.toUpperCase() === 'SERVIR' || planDisplayName.toUpperCase().includes('SERVIR');
+  const isAbramge = selectedPlanId.toUpperCase().includes('ABRAMGE') || planDisplayName.toUpperCase().includes('ABRAMGE');
 
   // Credenciais vinculadas ao convênio para a aba Portal
   const matchingCredentials = useMemo(() => {
@@ -291,7 +294,7 @@ export const PopsPsViewer: React.FC<PopsPsViewerProps> = ({
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-black transition-all cursor-pointer bg-[#0E7B86] text-white shadow-xs"
             >
               <Table className="w-4 h-4" />
-              <span>Tabela Matriz Oficial (29 Convênios)</span>
+              <span>Tabela Matriz Oficial ({POPS_PS_MATRIX_DATA.length} Convênios)</span>
             </button>
             <button
               type="button"
@@ -691,7 +694,7 @@ export const PopsPsViewer: React.FC<PopsPsViewerProps> = ({
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 transition-all cursor-pointer"
             >
               <Table className="w-4 h-4" />
-              <span>Tabela Matriz Oficial (29 Convênios)</span>
+              <span>Tabela Matriz Oficial ({POPS_PS_MATRIX_DATA.length} Convênios)</span>
             </button>
             <button
               type="button"
@@ -1593,6 +1596,30 @@ export const PopsPsViewer: React.FC<PopsPsViewerProps> = ({
                   Portal, Acessos & Contatos
                   <span className="pop-count">({counts.portal})</span>
                 </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'remocao'}
+                  onClick={() => setActiveTab('remocao')}
+                  className="pop-tab"
+                >
+                  Fluxo de Remoção
+                  <span className="pop-count">(4)</span>
+                </button>
+
+                {isAbramge && (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'guia-sadt'}
+                    onClick={() => setActiveTab('guia-sadt')}
+                    className="pop-tab"
+                  >
+                    Guia SADT
+                    <span className="pop-count">(TISS)</span>
+                  </button>
+                )}
               </div>
 
               <div className="pop-actions">
@@ -1647,12 +1674,16 @@ export const PopsPsViewer: React.FC<PopsPsViewerProps> = ({
                 {activeTab === 'exames' && 'Exames de Urgência (Laboratório & Imagem)'}
                 {activeTab === 'token' && 'Regras de Token & Validação Biométrica'}
                 {activeTab === 'portal' && 'Acessos e Canais de Contato com a Operadora'}
+                {activeTab === 'remocao' && 'Fluxo de Remoção – Ambulância'}
+                {activeTab === 'guia-sadt' && 'Documento Oficial: Guia SP/SADT (Padrão TISS)'}
               </h3>
               <p>
                 {activeTab === 'atendimento' && `Relação contratual de consultas e procedimentos autorizados para ${planDisplayName}.`}
                 {activeTab === 'exames' && `Diretrizes para realização de exames laboratoriais, radiografias e tomografias.`}
                 {activeTab === 'token' && `Procedimentos no balcão de recepção para liberação e validação de elegibilidade.`}
                 {activeTab === 'portal' && `Links diretos, credenciais de autorização e ramais da operadora.`}
+                {activeTab === 'remocao' && `Protocolo oficial de acionamento de ambulância (Care Med e Liss Care) aplicável a ${planDisplayName}.`}
+                {activeTab === 'guia-sadt' && `Preencha os dados do paciente na aba interna do documento e faça a impressão da Guia SP/SADT para ${planDisplayName}.`}
               </p>
             </div>
           </div>
@@ -1746,6 +1777,34 @@ export const PopsPsViewer: React.FC<PopsPsViewerProps> = ({
               ) : (
                 /* Demais Convênios */
                 <>
+                  {/* Atalho Rápido ABRAMGE para Guia SADT */}
+                  {isAbramge && (
+                    <div className="bg-gradient-to-r from-[#0E7B86] to-[#095962] text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="space-y-1">
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/15 text-[11px] font-black uppercase tracking-wider">
+                          <FileText className="w-3.5 h-3.5" />
+                          <span>Documento Anexado ao POP ABRAMGE</span>
+                        </div>
+                        <h4 className="text-base sm:text-lg font-black m-0">
+                          Guia SADT (SP/SADT — Padrão TISS) • Consulta PS 10101039
+                        </h4>
+                        <p className="text-xs sm:text-sm text-teal-50/90 m-0 font-medium">
+                          Preencha os dados do paciente diretamente no sistema e imprima a Guia TISS SP/SADT pronta para assinatura.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('guia-sadt')}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#0E7B86] hover:bg-teal-50 text-xs sm:text-sm font-black shadow-xs transition-all cursor-pointer"
+                        >
+                          <FileText className="w-4 h-4" />
+                          <span>Abrir Guia SADT (Preencher &amp; Imprimir)</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Card 1: Consulta & Pacote PS */}
                   <div className="pop-card">
                     <div className="pop-cardtop">
@@ -2216,6 +2275,27 @@ export const PopsPsViewer: React.FC<PopsPsViewerProps> = ({
                 </div>
               )}
             </div>
+          )}
+
+          {/* ========================================================= */}
+          {/* CONTEÚDO DA ABA 5: FLUXO DE REMOÇÃO – AMBULÂNCIA */}
+          {/* ========================================================= */}
+          {activeTab === 'remocao' && (
+            <FluxoRemocaoPanel
+              planDisplayName={planDisplayName}
+              context="ps"
+              query={query}
+            />
+          )}
+
+          {/* ========================================================= */}
+          {/* CONTEÚDO DA ABA 6: GUIA SADT (ABRAMGE) */}
+          {/* ========================================================= */}
+          {activeTab === 'guia-sadt' && (
+            <GuiaSadtPanel
+              planDisplayName={planDisplayName}
+              context="ps"
+            />
           )}
 
           {/* Rodapé institucional */}

@@ -338,8 +338,15 @@ export const GEAP_COVID_INFLUENZA_EXAMS: GeapCovidInfluenzaItem[] = [
   { code: '40314618', description: 'SARS - (COVID-19) PESQUISA DE ANTICORPOS (NOVO CÓDIGO)' }
 ];
 
-// Matriz Completa Oficial de Convênios do Pronto Socorro (29 Convênios)
+// Matriz Completa Oficial de Convênios do Pronto Socorro
 export const POPS_PS_MATRIX_DATA: PopsPsMatrixItem[] = [
+  {
+    id: 'ABRAMGE',
+    convenio: 'ABRAMGE',
+    examesLaboratoriais: 'SIM (BAIXA COMPLEXIDADE)',
+    pacotePsGeral: '10101039',
+    imagemPacoteCapaTasy: 'RX e USG (Baixa Complexidade)'
+  },
   {
     id: 'AMIL',
     convenio: 'AMIL',
@@ -574,6 +581,94 @@ export const CONVENIOS_MASTER_LIST: ConvenioPop[] = [
           'Raio X e Ressonância inclusos no pacote do Pronto-Socorro — Imprimir capa TASY.',
           'Não precisa pegar autorização para RX e RM pois o pacote está incluso.',
           'Obrigatório pegar assinatura na guia e colocar a capa juntos.'
+        ]
+      }
+    }
+  },
+  {
+    id: 'ABRAMGE',
+    name: 'ABRAMGE',
+    badge: 'AB',
+    category: 'Privado',
+    cnpj: '12.955.953/0001-92',
+    portalUrl: 'https://atendimentoabramge.com.br/#/area-restrita/autorizacao',
+    labUrgencia: 'Apenas baixa complexidade (exames laboratoriais básicos)',
+    pacotePs: '10101039 CONSULTA EM PRONTO SOCORRO (Preencher Guia TISS SP/SADT)',
+    imagemUrgencia: 'Apenas baixa complexidade: RX e USG',
+    criticalNotes: [
+      'Obs 1: Não pode morar em Palmas.',
+      'Obs 2: Carteirinha é obrigatório.',
+      'Obs 3: Deverá consultar elegibilidade que vai ficar registrado no site da operadora. Não vai emitir a autorização.',
+      'Obs 4: Preencher a guia TISS (SP/SADT), anexada na aba "Guia SADT" deste POP, com o código de consulta em Pronto Socorro 10101039.',
+      'Obs 5: Deverá consultar o site da administradora no ato do atendimento.',
+      'Obs 6: Para internar é necessário ligar — as informações estarão no site da administradora ABRAMGE de cada convênio (são mais de 100 convênios cadastrados).',
+      'Obs 7: Exames: serão cobertos apenas de baixa complexidade — RX, exames laboratoriais básicos e USG.',
+      'Prorrogação: Caso haja internação, deverá pegar autorização todos os dias.',
+      'Faturamento: Prazo de 60 dias.'
+    ],
+    accessCredentials: [
+      ['Site ABRAMGE', 'https://atendimentoabramge.com.br/#/area-restrita/autorizacao'],
+      ['Usuário', 'CPF - CADA UM TEM UM LOGIN'],
+      ['Telefone', '0800 722 7511'],
+      ['Faturamento', 'Prazo de 60 dias']
+    ],
+    contacts: [
+      'Central ABRAMGE: 0800 722 7511',
+      'Site: https://atendimentoabramge.com.br/#/area-restrita/autorizacao'
+    ],
+    sections: {
+      ps: {
+        id: 'ps',
+        label: 'Pronto-Socorro',
+        steps: [
+          'Confirmar que o beneficiário NÃO mora em Palmas (Obs 1) e exigir apresentação obrigatória da carteirinha (Obs 2).',
+          'Consultar o site da administradora ABRAMGE no ato do atendimento (https://atendimentoabramge.com.br/#/area-restrita/autorizacao) utilizando o CPF pessoal de login (Obs 5).',
+          'Realizar a consulta de elegibilidade, que ficará registrada no site da operadora — o sistema não emite autorização para consulta PS (Obs 3).',
+          'Abrir a aba "Guia SADT" neste POP, preencher os dados do paciente na Guia TISS SP/SADT com o código 10101039 (Consulta em Pronto Socorro) e imprimir para assinatura (Obs 4).',
+          'Exames cobertos somente de baixa complexidade: RX, exames laboratoriais básicos e USG (Obs 7).'
+        ],
+        codes: [
+          { code: '10101039', label: 'CONSULTA EM PRONTO SOCORRO (Preencher na Guia TISS SP/SADT)' }
+        ],
+        textItems: [
+          'Obs 1: Não pode morar em Palmas.',
+          'Obs 2: Carteirinha é obrigatório.',
+          'Obs 3: Deverá consultar elegibilidade que vai ficar registrado no site da operadora. Não vai emitir a autorização.',
+          'Obs 4: Preencher a guia TISS, anexada no POP com o código de consulta em Pronto Socorro 10101039.',
+          'Obs 5: Deverá consultar o site da administradora no ato do atendimento.',
+          'Obs 6: Para internar é necessário ligar, as informações estarão no site da administradora ABRAMGE de cada convênio. São mais de 100 convênios cadastrados.',
+          'Obs 7: Exames: Serão cobertos apenas de baixa complexidade: RX, exames laboratoriais básicos e USG.',
+          'Prorrogação: Caso haja internação, deverá pegar autorização todos os dias.',
+          'Faturamento: Prazo de 60 dias.'
+        ]
+      },
+      exames: {
+        id: 'exames',
+        label: 'Exames',
+        steps: [
+          'Exames cobertos pela ABRAMGE são restritos à baixa complexidade: RX, exames laboratoriais básicos e USG (Obs 7).',
+          'Consultar elegibilidade no site da administradora no ato do atendimento e registrar na Guia TISS SP/SADT.'
+        ]
+      },
+      token: {
+        id: 'token',
+        label: 'Elegibilidade',
+        steps: [
+          'Conferir endereço do beneficiário: NÃO pode morar em Palmas (Obs 1).',
+          'Exigir carteirinha do plano obrigatoriamente (Obs 2).',
+          'Acessar https://atendimentoabramge.com.br/#/area-restrita/autorizacao com CPF pessoal (cada operador tem um login).',
+          'Consultar elegibilidade no portal — fica registrado no site da operadora, sem emissão de autorização de consulta (Obs 3).',
+          'Preencher e imprimir a Guia TISS SP/SADT com o código 10101039 (aba "Guia SADT").'
+        ]
+      },
+      internacao: {
+        id: 'internacao',
+        label: 'Internação',
+        steps: [
+          'Para internar é necessário ligar — as informações de contato e regras estarão no site da administradora ABRAMGE de cada convênio (mais de 100 convênios cadastrados) (Obs 6).',
+          'Telefone central ABRAMGE: 0800 722 7511.',
+          'Prorrogação obrigatória: caso haja internação, deverá pegar autorização TODOS OS DIAS.',
+          'Faturamento: prazo de 60 dias.'
         ]
       }
     }

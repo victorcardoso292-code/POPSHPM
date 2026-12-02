@@ -25,6 +25,19 @@ export const PORTAIS_RULES = {
 
 export const PORTAIS_CREDENCIAIS: PortalCredential[] = [
   {
+    id: 'abramge-medical',
+    hospital: 'Medical',
+    convenio: 'ABRAMGE',
+    category: 'Convênio',
+    siteName: 'Portal de Atendimento ABRAMGE (Área Restrita / Autorização)',
+    portalUrl: 'https://atendimentoabramge.com.br/#/area-restrita/autorizacao',
+    login: 'CPF - CADA UM TEM UM LOGIN',
+    senha: 'Pessoal (por operador)',
+    notes:
+      'Telefone: 0800 722 7511 | Não pode morar em Palmas; carteirinha obrigatória. Consultar elegibilidade no site (fica registrado, não emite autorização) e preencher Guia TISS SP/SADT (10101039). Internação: ligar conforme dados do convênio no portal (prorrogação todos os dias). Faturamento: prazo de 60 dias.',
+    isSpecialNotice: true
+  },
+  {
     id: 'amil-medical',
     hospital: 'Medical',
     convenio: 'Amil',

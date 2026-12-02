@@ -35,6 +35,81 @@ export interface ConvenioDiariasRules {
 }
 
 export const TABELA_DIARIAS_DATA: ConvenioDiariasRules[] = [
+  // 0. ABRAMGE
+  {
+    convenioId: 'ABRAMGE',
+    convenioName: 'ABRAMGE',
+    badge: 'AB',
+    category: 'Privado',
+    criticalRule:
+      'Para internar é necessário ligar — as informações estarão no site da administradora ABRAMGE de cada convênio (mais de 100 convênios cadastrados). PRORROGAÇÃO: Caso haja internação, deverá pegar autorização TODOS OS DIAS.',
+    urgenciaRegra:
+      'Não pode morar em Palmas. Carteirinha obrigatória. Consultar elegibilidade no site (não emite autorização) e preencher Guia TISS SP/SADT com código 10101039 (disponível na aba Guia SADT).',
+    solicitarJunto: 'Ligar para o convênio de origem listado no site ABRAMGE • Prorrogação diária obrigatória',
+    parecer: 'Verificar por ligação junto ao convênio de origem listado no portal ABRAMGE.',
+    matMed: 'Verificar regras do convênio de origem no portal ABRAMGE • Faturamento prazo de 60 dias.',
+    exLab: 'Apenas baixa complexidade (exames laboratoriais básicos).',
+    exRad: 'Apenas baixa complexidade: RX e USG.',
+    fisioIntern: 'Verificar autorização por ligação junto ao convênio de origem ABRAMGE.',
+    outrasInformacoes:
+      'Site: https://atendimentoabramge.com.br/#/area-restrita/autorizacao | Usuário: CPF (cada operador tem um login) | Telefone: 0800 722 7511 | Faturamento: Prazo de 60 dias | Prorrogação: autorização todos os dias.',
+    itens: [
+      {
+        id: 'abramge-1',
+        convenioId: 'ABRAMGE',
+        convenioName: 'ABRAMGE',
+        badge: 'AB',
+        category: 'Privado',
+        code: 'LIGAR',
+        acomodacao: 'INTERNAÇÃO CLÍNICA / ENFERMARIA OU APARTAMENTO (CONFORME CONVÊNIO DE ORIGEM ABRAMGE)',
+        tipo: 'Apartamento',
+        solicitarJunto: 'Ligar para internar (0800 722 7511 / dados no portal ABRAMGE) • Pegar prorrogação TODOS OS DIAS',
+        parecer: 'Confirmar por ligação com a operadora de origem cadastrada na ABRAMGE.',
+        matMed: 'Prazo de faturamento: 60 dias.',
+        exLab: 'Baixa complexidade (exames laboratoriais básicos).',
+        exRad: 'Baixa complexidade (RX e USG).',
+        fisioIntern: 'Confirmar via autorização telefônica.',
+        observacoes:
+          'Obs 6: Para internar é necessário ligar; as informações estarão no site da administradora ABRAMGE de cada convênio (mais de 100 convênios cadastrados). Prorrogação diária obrigatória.'
+      },
+      {
+        id: 'abramge-2',
+        convenioId: 'ABRAMGE',
+        convenioName: 'ABRAMGE',
+        badge: 'AB',
+        category: 'Privado',
+        code: '10101039',
+        acomodacao: 'CONSULTA EM PRONTO SOCORRO — GUIA TISS SP/SADT OBRIGATÓRIA',
+        tipo: 'Outros',
+        solicitarJunto: 'Consultar elegibilidade no portal ABRAMGE + Preencher e imprimir Guia SADT (aba Guia SADT)',
+        parecer: 'Atendimento exclusivo para beneficiários que NÃO moram em Palmas, mediante carteirinha obrigatória.',
+        matMed: 'Prazo de faturamento: 60 dias.',
+        exLab: 'Apenas baixa complexidade (exames laboratoriais básicos).',
+        exRad: 'Apenas baixa complexidade: RX e USG.',
+        fisioIntern: 'Não se aplica no PS.',
+        observacoes:
+          'Obs 1 a 5: Não pode morar em Palmas; carteirinha obrigatória; consultar elegibilidade no site (não emite autorização) e preencher Guia TISS SP/SADT com código 10101039.'
+      },
+      {
+        id: 'abramge-3',
+        convenioId: 'ABRAMGE',
+        convenioName: 'ABRAMGE',
+        badge: 'AB',
+        category: 'Privado',
+        code: 'UTI-LIGAR',
+        acomodacao: 'DIÁRIA DE UTI — AUTORIZAÇÃO TELEFÔNICA + PRORROGAÇÃO DIÁRIA OBRIGATÓRIA',
+        tipo: 'UTI',
+        solicitarJunto: 'Ligar para o convênio de origem no portal ABRAMGE (0800 722 7511) • Renovar autorização TODOS OS DIAS',
+        parecer: 'Verificar cobertura e códigos específicos do convênio de origem na ABRAMGE.',
+        matMed: 'Prazo de faturamento: 60 dias.',
+        exLab: 'Baixa complexidade (verificar exceções de UTI com a operadora de origem).',
+        exRad: 'Baixa complexidade: RX e USG (verificar exceções de UTI por ligação).',
+        fisioIntern: 'Verificar por ligação na autorização de UTI.',
+        observacoes:
+          'Prorrogação: Caso haja internação, deverá pegar autorização todos os dias. Telefone ABRAMGE: 0800 722 7511.'
+      }
+    ]
+  },
   // 1. ASSEFAZ
   {
     convenioId: 'ASSEFAZ',

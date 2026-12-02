@@ -30,6 +30,8 @@ import {
 import { SERVIR_DATA, CONVENIOS_MASTER_LIST } from '../data/popsData';
 import { TABELA_DIARIAS_DATA, ALL_DIARIAS_ITEMS, DiariaItem, ConvenioDiariasRules } from '../data/diariasData';
 import { PORTAIS_CREDENCIAIS, PORTAIS_RULES, PortalCredential } from '../data/portaisData';
+import { FluxoRemocaoPanel } from './FluxoRemocaoPanel';
+import { GuiaSadtPanel } from './GuiaSadtPanel';
 
 interface PopsInternacaoViewerProps {
   onOpenAiWithPrompt?: (prompt: string) => void;
@@ -37,7 +39,7 @@ interface PopsInternacaoViewerProps {
   initialPlanId?: string;
 }
 
-type PopActiveTab = 'clinica' | 'uti' | 'todos' | 'cirurgias' | 'portal';
+type PopActiveTab = 'clinica' | 'uti' | 'todos' | 'cirurgias' | 'portal' | 'remocao' | 'guia-sadt';
 
 export const PopsInternacaoViewer: React.FC<PopsInternacaoViewerProps> = ({
   onOpenAiWithPrompt,
@@ -363,6 +365,14 @@ export const PopsInternacaoViewer: React.FC<PopsInternacaoViewerProps> = ({
     portal: {
       title: 'Portal, Acessos & Contatos',
       subtitle: `Área reservada para os acessos e contatos de ${planDisplayName}.`
+    },
+    remocao: {
+      title: 'Fluxo de Remoção – Ambulância',
+      subtitle: `Protocolo oficial de acionamento de ambulância (Care Med e Liss Care) aplicável a ${planDisplayName}.`
+    },
+    'guia-sadt': {
+      title: 'Documento Oficial: Guia SP/SADT (Padrão TISS)',
+      subtitle: `Preencha os dados do paciente na aba interna do documento e imprima a Guia SP/SADT para ${planDisplayName}.`
     }
   };
 
@@ -479,7 +489,8 @@ export const PopsInternacaoViewer: React.FC<PopsInternacaoViewerProps> = ({
   // VIEW 2: MODELO SOLICITADO PELO USUÁRIO
   // (100% IDÊNTICO ÀS CAPTURAS DE TELA ENVIADAS)
   // ==========================================
-  const isSpecialTab = activeTab === 'cirurgias' || activeTab === 'portal';
+  const isSpecialTab = activeTab === 'cirurgias' || activeTab === 'portal' || activeTab === 'remocao' || activeTab === 'guia-sadt';
+  const isAbramge = selectedPlanId.toUpperCase().includes('ABRAMGE') || planDisplayName.toUpperCase().includes('ABRAMGE');
 
   const specificNotice = planDiariasRules?.criticalRule
     ? `Aviso de acomodação: ${planDiariasRules.criticalRule}`
@@ -1538,6 +1549,28 @@ export const PopsInternacaoViewer: React.FC<PopsInternacaoViewerProps> = ({
                 >
                   ◎ &nbsp;Portal, Acessos &amp; Contatos
                 </button>
+
+                <button
+                  type="button"
+                  className="pop-tab"
+                  role="tab"
+                  aria-selected={activeTab === 'remocao'}
+                  onClick={() => setActiveTab('remocao')}
+                >
+                  🚑 &nbsp;Fluxo de Remoção
+                </button>
+
+                {isAbramge && (
+                  <button
+                    type="button"
+                    className="pop-tab"
+                    role="tab"
+                    aria-selected={activeTab === 'guia-sadt'}
+                    onClick={() => setActiveTab('guia-sadt')}
+                  >
+                    📄 &nbsp;Guia SADT
+                  </button>
+                )}
               </div>
 
               <div className="pop-actions">
@@ -1618,6 +1651,32 @@ export const PopsInternacaoViewer: React.FC<PopsInternacaoViewerProps> = ({
               <span>
                 <b>Leitura dos dados:</b> “Solicitar junto” aparece apenas quando preenchido para aquela diária. {specificNotice}
               </span>
+            </div>
+          )}
+
+          {/* Atalho Rápido ABRAMGE para Guia SADT */}
+          {isAbramge && !isSpecialTab && (
+            <div className="mx-4 sm:mx-6 mt-3 mb-2 bg-gradient-to-r from-[#0E7B86] to-[#095962] text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/15 text-[11px] font-black uppercase tracking-wider">
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>Documento Anexado ao POP ABRAMGE</span>
+                </div>
+                <h4 className="text-base sm:text-lg font-black m-0">
+                  Guia SADT (SP/SADT — Padrão TISS) • Preenchimento e Impressão
+                </h4>
+                <p className="text-xs sm:text-sm text-teal-50/90 m-0 font-medium">
+                  Acesse a aba Guia SADT para preencher os dados do paciente e imprimir o documento oficial TISS.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab('guia-sadt')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#0E7B86] hover:bg-teal-50 text-xs sm:text-sm font-black shadow-xs transition-all cursor-pointer flex-shrink-0"
+              >
+                <FileText className="w-4 h-4" />
+                <span>Abrir Guia SADT</span>
+              </button>
             </div>
           )}
 
@@ -2405,6 +2464,29 @@ export const PopsInternacaoViewer: React.FC<PopsInternacaoViewerProps> = ({
                   </div>
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* ========================================================= */}
+          {/* CONTEÚDO DA ABA: FLUXO DE REMOÇÃO – AMBULÂNCIA */}
+          {/* ========================================================= */}
+          {activeTab === 'remocao' && (
+            <FluxoRemocaoPanel
+              planDisplayName={planDisplayName}
+              context="internacao"
+              query={query}
+            />
+          )}
+
+          {/* ========================================================= */}
+          {/* CONTEÚDO DA ABA: GUIA SADT (ABRAMGE) */}
+          {/* ========================================================= */}
+          {activeTab === 'guia-sadt' && (
+            <div className="px-4 sm:px-6 pb-6">
+              <GuiaSadtPanel
+                planDisplayName={planDisplayName}
+                context="internacao"
+              />
             </div>
           )}
 

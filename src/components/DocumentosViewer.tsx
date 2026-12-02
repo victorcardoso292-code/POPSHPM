@@ -194,15 +194,15 @@ export const DocumentosViewer: React.FC = () => {
     },
     {
       id: 'cardapio-refeitorio' as DocumentType,
-      title: 'Cardápio Rotativo Refeitório – Novembro 2026 (Instituto Hermes)',
-      shortTitle: 'Cardápio do Refeitório (Novembro 2026)',
+      title: 'Cardápio Rotativo Refeitório – Dezembro 2026 (Instituto Hermes)',
+      shortTitle: 'Cardápio do Refeitório (Dezembro 2026)',
       category: 'refeitorio',
       orgao: 'Refeitório Hospitalar • Instituto Hermes',
-      description: 'Cardápio rotativo oficial de Novembro/2026 para colaboradores: prato principal, guarnições, acompanhamentos, saladas e sobremesas para todos os 30 dias do mês.',
+      description: 'Cardápio rotativo oficial de Dezembro/2026 (até 01/01/2027) para colaboradores: prato principal, guarnições, acompanhamentos, saladas, sobremesas e cardápios especiais de Natal e Ano Novo.',
       icon: Utensils,
       badge: 'Somente Visualização',
       badgeColor: 'bg-amber-50 text-amber-900 border-amber-300',
-      prazo: 'Novembro / 2026'
+      prazo: 'Dezembro / 2026'
     },
     {
       id: 'declaracao-comparecimento' as DocumentType,
@@ -726,7 +726,7 @@ export const DocumentosViewer: React.FC = () => {
                   <div>
                     <h3 className="text-sm sm:text-base font-black tracking-tight leading-tight">
                       {activeDoc === 'troca-plantao' && 'Autorização para Troca de Plantão – Rede Medical'}
-                      {activeDoc === 'cardapio-refeitorio' && 'Cardápio Rotativo Refeitório – Novembro 2026 (Instituto Hermes)'}
+                      {activeDoc === 'cardapio-refeitorio' && 'Cardápio Rotativo Refeitório – Dezembro 2026 (Instituto Hermes)'}
                       {activeDoc === 'declaracao-comparecimento' && 'Declaração de Comparecimento – Hospital Palmas Medical'}
                       {activeDoc === 'fusex' && 'Termo de Compromisso FUSEx – Exército Brasileiro'}
                       {activeDoc === 'hora-extra' && 'Autorização Pagamento de Hora Extra – Rede Medical'}

@@ -34,6 +34,10 @@ import {
   PROCEDURES_METADATA 
 } from '../data/proceduresData';
 import { HospitalPatientQuote, QuoteItem } from './HospitalPatientQuote';
+import {
+  ParcelamentoInternacoesPanel,
+  PARCELAMENTO_INTERNACOES_DATA
+} from './ParcelamentoInternacoesPanel';
 
 interface ProcedureValuesViewerProps {
   initialSearch?: string;
@@ -42,7 +46,7 @@ interface ProcedureValuesViewerProps {
 export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
   initialSearch = ''
 }) => {
-  const [activeTab, setActiveTab] = useState<'geral' | 'medicos' | 'diarias'>('geral');
+  const [activeTab, setActiveTab] = useState<'geral' | 'medicos' | 'diarias' | 'parcelamento'>('geral');
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedItems, setSelectedItems] = useState<Record<string, SelectedProcedureItem>>({});
@@ -68,7 +72,7 @@ export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
   };
 
   // Switch tab and reset category filter if needed
-  const handleTabChange = (tab: 'geral' | 'medicos' | 'diarias') => {
+  const handleTabChange = (tab: 'geral' | 'medicos' | 'diarias' | 'parcelamento') => {
     setActiveTab(tab);
     setSelectedCategory('all');
     setCurrentPage(1);
@@ -395,6 +399,24 @@ export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
               5
             </span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => handleTabChange('parcelamento')}
+            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all cursor-pointer whitespace-nowrap ${
+              activeTab === 'parcelamento'
+                ? 'bg-[#0E7B86] text-white shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-[#EBF7F8]'
+            }`}
+          >
+            <CreditCard className="w-4 h-4" />
+            <span>Parcelamento Internações</span>
+            <span className={`text-xs px-2.5 py-0.5 rounded-full font-black ${
+              activeTab === 'parcelamento' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+            }`}>
+              {PARCELAMENTO_INTERNACOES_DATA.length}
+            </span>
+          </button>
         </div>
 
         {/* Selected Items Counter in tab header */}
@@ -454,6 +476,11 @@ export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
         </div>
       )}
 
+      {/* Parcelamento Internações View */}
+      {activeTab === 'parcelamento' ? (
+        <ParcelamentoInternacoesPanel cartTotal={cartTotal} />
+      ) : (
+      <>
       {/* Search & Category Filter Controls */}
       <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-3.5">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -795,6 +822,8 @@ export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
           </div>
         </div>
       </div>
+      </>
+      )}
 
       {/* STICKY BOTTOM BUDGET BAR (When at least 1 procedure is selected) */}
       {cartItems.length > 0 && (

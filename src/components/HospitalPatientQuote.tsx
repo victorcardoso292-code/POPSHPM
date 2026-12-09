@@ -21,6 +21,7 @@ export interface HospitalPatientQuoteProps {
   id?: string;
   type: 'exames' | 'procedimentos';
   patientName?: string;
+  attendanceNumber?: string;
   doctorName?: string;
   tableReference: string;
   notes?: string;
@@ -36,6 +37,7 @@ export const HospitalPatientQuote: React.FC<HospitalPatientQuoteProps> = ({
   id = 'HPM-ORC',
   type,
   patientName,
+  attendanceNumber,
   doctorName,
   tableReference,
   notes,
@@ -123,6 +125,15 @@ export const HospitalPatientQuote: React.FC<HospitalPatientQuoteProps> = ({
           </span>
           <p className="text-sm font-black text-slate-900 m-0 mt-0.5">
             {patientName?.trim() || 'Aos Cuidados do Paciente'}
+          </p>
+        </div>
+
+        <div>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+            Nº do Atendimento:
+          </span>
+          <p className="text-sm font-mono font-black text-[#0E7B86] m-0 mt-0.5">
+            {attendanceNumber?.trim() || 'Não informado'}
           </p>
         </div>
 

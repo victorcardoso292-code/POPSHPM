@@ -32,7 +32,9 @@ import {
   Zap,
   Filter,
   CreditCard,
-  Calculator
+  Calculator,
+  User,
+  Hash
 } from 'lucide-react';
 import { ExamRow, ExamTableType, SelectedExamItem } from '../types';
 import { parseMoneyValue, formatCurrencyBRL, isImagingExamWithContrast } from '../data/examData';
@@ -237,6 +239,7 @@ export const ExamValuesViewer: React.FC<ExamValuesViewerProps> = ({
   const [modalQuoteTab, setModalQuoteTab] = useState<'editor' | 'preview'>('editor');
   const [isInlineQuoteExpanded, setIsInlineQuoteExpanded] = useState<boolean>(true);
   const [patientNameQuote, setPatientNameQuote] = useState<string>('');
+  const [attendanceNumberQuote, setAttendanceNumberQuote] = useState<string>('');
   const [quoteNotes, setQuoteNotes] = useState<string>('');
   const [copiedQuote, setCopiedQuote] = useState<boolean>(false);
 
@@ -526,6 +529,9 @@ export const ExamValuesViewer: React.FC<ExamValuesViewerProps> = ({
     if (patientNameQuote.trim()) {
       text += `👤 Paciente: ${patientNameQuote.trim()}\n`;
     }
+    if (attendanceNumberQuote.trim()) {
+      text += `🆔 Atendimento: ${attendanceNumberQuote.trim()}\n`;
+    }
     text += `📋 Base/Tabela: ${activeTable === 'amor' ? 'Amor Saúde (Contratual)' : (activeTable === 'lab' ? 'Exames Laboratoriais' : 'Exames de Imagem')}\n`;
     text += `--------------------------------------------------\n`;
 
@@ -567,6 +573,7 @@ export const ExamValuesViewer: React.FC<ExamValuesViewerProps> = ({
         <HospitalPatientQuote
           type="exames"
           patientName={patientNameQuote}
+          attendanceNumber={attendanceNumberQuote}
           tableReference={tableRefName}
           notes={quoteNotes}
           items={quoteItemsForExams}
@@ -1311,6 +1318,30 @@ export const ExamValuesViewer: React.FC<ExamValuesViewerProps> = ({
               </div>
             </div>
 
+            {/* Inline Patient Registration Bar (Always visible in active budget) */}
+            <div className="px-4 py-3 bg-[#EBF7F8]/70 border-t border-[#C4E5E8]/80 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+              <div className="sm:col-span-7 relative">
+                <User className="w-4 h-4 text-[#0E7B86] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  placeholder="Nome do Paciente (para registrar no orçamento)"
+                  value={patientNameQuote}
+                  onChange={e => setPatientNameQuote(e.target.value)}
+                  className="w-full pl-9 pr-3 py-2 bg-white border border-[#C4E5E8] rounded-xl text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E7B86]"
+                />
+              </div>
+              <div className="sm:col-span-5 relative">
+                <Hash className="w-4 h-4 text-[#0E7B86] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  placeholder="Nº do Atendimento"
+                  value={attendanceNumberQuote}
+                  onChange={e => setAttendanceNumberQuote(e.target.value)}
+                  className="w-full pl-9 pr-3 py-2 bg-white border border-[#C4E5E8] rounded-xl text-xs sm:text-sm font-mono font-bold text-slate-900 placeholder:text-slate-400 placeholder:font-sans focus:outline-none focus:ring-2 focus:ring-[#0E7B86]"
+                />
+              </div>
+            </div>
+
             {/* FULL INLINE VIEW WITH COMPLETE DESCRIPTIONS (No Truncation) */}
             {isInlineQuoteExpanded && (
               <div className="p-4 max-h-72 overflow-y-auto space-y-2 bg-[#F8FAFB] border-t border-slate-200/80">
@@ -1519,11 +1550,11 @@ export const ExamValuesViewer: React.FC<ExamValuesViewerProps> = ({
                   </div>
                 </div>
 
-                {/* Optional Fields: Patient Name & Notes */}
-                <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Patient Identification & Notes */}
+                <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
                     <label className="text-xs font-bold text-slate-700 block mb-1 uppercase tracking-wider">
-                      Nome do Paciente (Para Impressão ou Envio)
+                      Nome do Paciente
                     </label>
                     <input
                       type="text"
@@ -1531,6 +1562,18 @@ export const ExamValuesViewer: React.FC<ExamValuesViewerProps> = ({
                       value={patientNameQuote}
                       onChange={e => setPatientNameQuote(e.target.value)}
                       className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-[#0E7B86] focus:bg-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 block mb-1 uppercase tracking-wider">
+                      Nº do Atendimento
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Ex.: 123456"
+                      value={attendanceNumberQuote}
+                      onChange={e => setAttendanceNumberQuote(e.target.value)}
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono font-bold focus:ring-2 focus:ring-[#0E7B86] focus:bg-white"
                     />
                   </div>
                   <div>
@@ -1690,6 +1733,7 @@ export const ExamValuesViewer: React.FC<ExamValuesViewerProps> = ({
                 <HospitalPatientQuote
                   type="exames"
                   patientName={patientNameQuote}
+                  attendanceNumber={attendanceNumberQuote}
                   tableReference={tableRefName}
                   notes={quoteNotes}
                   items={quoteItemsForExams}

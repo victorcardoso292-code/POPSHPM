@@ -25,7 +25,9 @@ import {
   ChevronsLeft,
   ChevronsRight,
   Sparkles,
-  ArrowRight
+  ArrowRight,
+  User,
+  Hash
 } from 'lucide-react';
 import { HospitalProcedure, SelectedProcedureItem } from '../types';
 import { 
@@ -54,6 +56,7 @@ export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [modalQuoteTab, setModalQuoteTab] = useState<'editor' | 'preview'>('editor');
   const [patientName, setPatientName] = useState('');
+  const [attendanceNumber, setAttendanceNumber] = useState('');
   const [doctorName, setDoctorName] = useState('');
   const [quoteNotes, setQuoteNotes] = useState('');
   const [copiedSuccess, setCopiedSuccess] = useState(false);
@@ -231,8 +234,9 @@ export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
 
     let text = `*HOSPITAL PALMAS MEDICAL - ORÇAMENTO DE PROCEDIMENTOS*\n`;
     text += `Vigência: ${PROCEDURES_METADATA.vigencia}\n`;
-    if (patientName) text += `Paciente: ${patientName}\n`;
-    if (doctorName) text += `Médico(a): ${doctorName}\n`;
+    if (patientName.trim()) text += `Paciente: ${patientName.trim()}\n`;
+    if (attendanceNumber.trim()) text += `Atendimento: ${attendanceNumber.trim()}\n`;
+    if (doctorName.trim()) text += `Médico(a): ${doctorName.trim()}\n`;
     text += `------------------------------------\n`;
     text += `*ITENS DO PROCEDIMENTO:*\n`;
 
@@ -268,6 +272,7 @@ export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
         <HospitalPatientQuote
           type="procedimentos"
           patientName={patientName}
+          attendanceNumber={attendanceNumber}
           doctorName={doctorName}
           tableReference="Tabela Oficial de Pacotes Cirúrgicos & Procedimentos 2026"
           notes={quoteNotes}
@@ -478,7 +483,13 @@ export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
 
       {/* Parcelamento Internações View */}
       {activeTab === 'parcelamento' ? (
-        <ParcelamentoInternacoesPanel cartTotal={cartTotal} />
+        <ParcelamentoInternacoesPanel
+          cartTotal={cartTotal}
+          patientName={patientName}
+          onPatientNameChange={setPatientName}
+          attendanceNumber={attendanceNumber}
+          onAttendanceNumberChange={setAttendanceNumber}
+        />
       ) : (
       <>
       {/* Search & Category Filter Controls */}
@@ -894,6 +905,30 @@ export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
             </div>
           </div>
 
+          {/* Inline Patient Registration Bar (Always visible in active budget) */}
+          <div className="px-4 py-3 bg-[#EBF7F8]/70 border-t border-[#C4E5E8]/80 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+            <div className="sm:col-span-7 relative">
+              <User className="w-4 h-4 text-[#0E7B86] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                placeholder="Nome do Paciente (para registrar no orçamento)"
+                value={patientName}
+                onChange={e => setPatientName(e.target.value)}
+                className="w-full pl-9 pr-3 py-2 bg-white border border-[#C4E5E8] rounded-xl text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0E7B86]"
+              />
+            </div>
+            <div className="sm:col-span-5 relative">
+              <Hash className="w-4 h-4 text-[#0E7B86] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                placeholder="Nº do Atendimento"
+                value={attendanceNumber}
+                onChange={e => setAttendanceNumber(e.target.value)}
+                className="w-full pl-9 pr-3 py-2 bg-white border border-[#C4E5E8] rounded-xl text-xs sm:text-sm font-mono font-bold text-slate-900 placeholder:text-slate-400 placeholder:font-sans focus:outline-none focus:ring-2 focus:ring-[#0E7B86]"
+              />
+            </div>
+          </div>
+
           {/* Expanded Inline Items View */}
           {isCartExpanded && (
             <div className="p-4 max-h-72 overflow-y-auto space-y-2 bg-[#F8FAFB] border-t border-slate-200/80">
@@ -1074,8 +1109,8 @@ export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
                 </div>
               </div>
 
-              {/* Patient and Doctor info fields */}
-              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {/* Patient, Attendance and Doctor info fields */}
+              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1 uppercase tracking-wider">
                     Nome do Paciente
@@ -1086,6 +1121,19 @@ export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
                     value={patientName}
                     onChange={e => setPatientName(e.target.value)}
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-[#0E7B86] focus:bg-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-slate-700 block mb-1 uppercase tracking-wider">
+                    Nº do Atendimento
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ex.: 123456"
+                    value={attendanceNumber}
+                    onChange={e => setAttendanceNumber(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono font-bold focus:ring-2 focus:ring-[#0E7B86] focus:bg-white"
                   />
                 </div>
 
@@ -1245,6 +1293,7 @@ export const ProcedureValuesViewer: React.FC<ProcedureValuesViewerProps> = ({
                 <HospitalPatientQuote
                   type="procedimentos"
                   patientName={patientName}
+                  attendanceNumber={attendanceNumber}
                   doctorName={doctorName}
                   tableReference="Tabela Oficial de Pacotes Cirúrgicos & Procedimentos 2026"
                   notes={quoteNotes}

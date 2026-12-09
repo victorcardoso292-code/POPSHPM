@@ -8,7 +8,9 @@ import {
   Copy,
   Check,
   ArrowRight,
-  RotateCcw
+  RotateCcw,
+  User,
+  Hash
 } from 'lucide-react';
 
 export interface InstallmentBracket {
@@ -107,6 +109,10 @@ export const PARCELAMENTO_INTERNACOES_DATA: InstallmentBracket[] = [
 
 interface ParcelamentoInternacoesPanelProps {
   cartTotal?: number;
+  patientName?: string;
+  onPatientNameChange?: (value: string) => void;
+  attendanceNumber?: string;
+  onAttendanceNumberChange?: (value: string) => void;
 }
 
 const formatCurrencyBRL = (val: number) =>
@@ -142,11 +148,29 @@ const parseCurrencyInput = (raw: string): number => {
 };
 
 export const ParcelamentoInternacoesPanel: React.FC<ParcelamentoInternacoesPanelProps> = ({
-  cartTotal = 0
+  cartTotal = 0,
+  patientName: controlledPatientName,
+  onPatientNameChange,
+  attendanceNumber: controlledAttendanceNumber,
+  onAttendanceNumberChange
 }) => {
   const [amountInput, setAmountInput] = useState<string>('');
+  const [localPatientName, setLocalPatientName] = useState<string>('');
+  const [localAttendanceNumber, setLocalAttendanceNumber] = useState<string>('');
   const [isOriginalImageOpen, setIsOriginalImageOpen] = useState<boolean>(false);
   const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
+
+  const patientName = controlledPatientName !== undefined ? controlledPatientName : localPatientName;
+  const setPatientName = (val: string) => {
+    if (onPatientNameChange) onPatientNameChange(val);
+    else setLocalPatientName(val);
+  };
+
+  const attendanceNumber = controlledAttendanceNumber !== undefined ? controlledAttendanceNumber : localAttendanceNumber;
+  const setAttendanceNumber = (val: string) => {
+    if (onAttendanceNumberChange) onAttendanceNumberChange(val);
+    else setLocalAttendanceNumber(val);
+  };
 
   const numericAmount = useMemo(() => parseCurrencyInput(amountInput), [amountInput]);
 
@@ -175,8 +199,10 @@ export const ParcelamentoInternacoesPanel: React.FC<ParcelamentoInternacoesPanel
     if (!matchedBracket || numericAmount <= 0) return;
 
     const installmentVal = numericAmount / matchedBracket.maxInstallments;
-    const summary = [
-      '*HOSPITAL PALMAS MEDICAL – PARCELAMENTO INTERNAÇÕES*',
+    const summaryLines = ['*HOSPITAL PALMAS MEDICAL – PARCELAMENTO INTERNAÇÕES*'];
+    if (patientName.trim()) summaryLines.push(`Paciente: ${patientName.trim()}`);
+    if (attendanceNumber.trim()) summaryLines.push(`Atendimento: ${attendanceNumber.trim()}`);
+    summaryLines.push(
       `Valor simulado: ${formatCurrencyBRL(numericAmount)}`,
       `Faixa: ${matchedBracket.valorLabel}`,
       `Condição de pagamento: ${matchedBracket.pagamentoLabel}`,
@@ -184,9 +210,9 @@ export const ParcelamentoInternacoesPanel: React.FC<ParcelamentoInternacoesPanel
         ? `Parcela máxima (${matchedBracket.maxInstallments}x): ${formatCurrencyBRL(installmentVal)}`
         : `Pagamento único: ${formatCurrencyBRL(numericAmount)}`,
       `Aprovação: ${matchedBracket.aprovacao}`
-    ].join('\n');
+    );
 
-    navigator.clipboard.writeText(summary);
+    navigator.clipboard.writeText(summaryLines.join('\n'));
     setCopiedSummary(true);
     setTimeout(() => setCopiedSummary(false), 2500);
   };
@@ -220,6 +246,45 @@ export const ParcelamentoInternacoesPanel: React.FC<ParcelamentoInternacoesPanel
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           )}
+        </div>
+
+        {/* Patient Registration Strip (Nome + Atendimento) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div>
+            <label
+              htmlFor="parcelamento-paciente-input"
+              className="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5 mb-1.5"
+            >
+              <User className="w-3.5 h-3.5 text-[#0E7B86]" />
+              <span>Nome do Paciente</span>
+            </label>
+            <input
+              id="parcelamento-paciente-input"
+              type="text"
+              value={patientName}
+              onChange={(e) => setPatientName(e.target.value)}
+              placeholder="Ex.: Maria Aparecida da Silva"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-[#0E7B86] focus:bg-white outline-none transition-all"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="parcelamento-atendimento-input"
+              className="text-xs font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5 mb-1.5"
+            >
+              <Hash className="w-3.5 h-3.5 text-[#0E7B86]" />
+              <span>Nº do Atendimento</span>
+            </label>
+            <input
+              id="parcelamento-atendimento-input"
+              type="text"
+              value={attendanceNumber}
+              onChange={(e) => setAttendanceNumber(e.target.value)}
+              placeholder="Ex.: 123456"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono font-bold text-slate-900 focus:ring-2 focus:ring-[#0E7B86] focus:bg-white outline-none transition-all"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
@@ -263,6 +328,20 @@ export const ParcelamentoInternacoesPanel: React.FC<ParcelamentoInternacoesPanel
               <div className="h-full bg-[#EBF7F8]/70 border border-[#C4E5E8] rounded-xl p-4 flex flex-col justify-between gap-3">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1">
+                    {(patientName.trim() || attendanceNumber.trim()) && (
+                      <div className="flex items-center gap-2 flex-wrap text-xs font-bold text-slate-700 pb-0.5">
+                        {patientName.trim() && (
+                          <span className="bg-white border border-[#C4E5E8] px-2 py-0.5 rounded-md text-slate-900">
+                            Paciente: {patientName.trim()}
+                          </span>
+                        )}
+                        {attendanceNumber.trim() && (
+                          <span className="bg-white border border-[#C4E5E8] px-2 py-0.5 rounded-md font-mono text-[#0E7B86]">
+                            Atend.: {attendanceNumber.trim()}
+                          </span>
+                        )}
+                      </div>
+                    )}
                     <span className="text-[11px] font-black uppercase tracking-wider text-[#0E7B86] block">
                       Condição Liberada • {matchedBracket.valorLabel}
                     </span>

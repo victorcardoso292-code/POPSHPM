@@ -189,7 +189,7 @@ export const DeclaracaoComparecimentoPrint: React.FC<DeclaracaoComparecimentoPri
                         </span>
                       </div>
                       <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">
-                        Kora Saúde • Hospital Palmas Medical Ltda.
+                        Kora Saúde • Hospital Palmas Medical S.A
                       </div>
                       <div className="text-[9px] text-slate-400 font-medium">
                         CNPJ: 12.955.953/0001-92 • CNES: 2755259

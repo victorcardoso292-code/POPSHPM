@@ -86,7 +86,7 @@ export const HospitalPatientQuote: React.FC<HospitalPatientQuoteProps> = ({
                 </span>
               </div>
               <p className="text-xs font-semibold text-slate-600 m-0 mt-0.5">
-                PALMAS MEDICAL ASSISTÊNCIA MÉDICA HOSPITALAR LTDA • CNPJ: 12.955.953/0001-92
+                HOSPITAL PALMAS MEDICAL S.A • CNPJ: 12.955.953/0001-92
               </p>
               <p className="text-[11px] text-slate-500 m-0">
                 Quadra 401 Sul, Conj. 02, Lote 02, Edif. Palmas Medical Center, Andar Sub e Pav. 2, Sala 01, 201 e 202, CEP 77.015-558, Palmas, Tocantins

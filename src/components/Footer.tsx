@@ -33,6 +33,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToMode }) => {
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               Hospital Palmas Medical • Portal Operacional Integrado de POPs, Procedimentos de Urgência, Internação e Exames.
             </p>
+            <p className="text-[11px] text-slate-500 leading-relaxed font-medium">
+              Quadra 401 Sul, Conj. 02, Lote 02, Edif. Palmas Medical Center, Andar Sub e Pav. 2, Sala 01, 201 e 202, CEP 77.015-558, Palmas, Tocantins.
+            </p>
           </div>
 
           {/* Sobre Nós */}

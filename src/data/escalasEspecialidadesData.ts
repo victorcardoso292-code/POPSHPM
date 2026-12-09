@@ -215,7 +215,7 @@ export const ESCALA_NEUROCIRURGIA_NOVEMBRO_2026: EscalaEspecialidade = {
   orientacoesGerais: [
     'Escala oficial de Neurocirurgia PS Medical - Novembro 2026.',
     'Acionamento para casos de urgência neurológica e traumatismo cranioencefálico (TCE) com indicação cirúrgica.',
-    'Endereço: Q. 401 Sul Avenida Joaquim Teotônio Segurado, S/N - Conjunto 02 Lote 04 - Plano Diretor Sul, Palmas - TO, 77015-558 • Telefone: (63) 3236-1818.'
+    'Endereço: Quadra 401 Sul, Conj. 02, Lote 02, Edif. Palmas Medical Center, Andar Sub e Pav. 2, Sala 01, 201 e 202, CEP 77.015-558, Palmas, Tocantins • Telefone: (63) 3236-1818.'
   ],
   telefonesUteis: [
     { nome: 'Recepção PS Medical', numero: '(63) 3236-1818' },

@@ -89,7 +89,7 @@ export const HospitalPatientQuote: React.FC<HospitalPatientQuoteProps> = ({
                 PALMAS MEDICAL ASSISTÊNCIA MÉDICA HOSPITALAR LTDA • CNPJ: 12.955.953/0001-92
               </p>
               <p className="text-[11px] text-slate-500 m-0">
-                102 Sul, Av. LO 01, Lote 08, Plano Diretor Sul, Palmas - TO • CEP: 77015-004
+                Quadra 401 Sul, Conj. 02, Lote 02, Edif. Palmas Medical Center, Andar Sub e Pav. 2, Sala 01, 201 e 202, CEP 77.015-558, Palmas, Tocantins
               </p>
               <p className="text-[11px] text-slate-500 m-0">
                 Central: (63) 3214-5000 • Setor de Orçamentos: <strong className="text-slate-700 font-bold">(63) 99989-1818</strong>

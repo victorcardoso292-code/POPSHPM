@@ -643,10 +643,10 @@ export const DeclaracaoComparecimentoPrint: React.FC<DeclaracaoComparecimentoPri
                 {/* Endereço e Contato Central */}
                 <div className="text-right">
                   <div className="font-bold text-slate-800 print:text-black">
-                    401 Sul Avenida Joaquim Teotônio Segurado, Conj. 02 Lote 02
+                    Quadra 401 Sul, Conj. 02, Lote 02, Edif. Palmas Medical Center, Andar Sub e Pav. 2, Sala 01, 201 e 202
                   </div>
                   <div className="text-slate-500 print:text-black text-[8.5px]">
-                    Edifício Palmas Medical Center • Palmas - TO • PABX: <strong className="font-mono text-slate-800">(63) 3236-1818</strong>
+                    CEP 77.015-558 • Palmas, Tocantins • PABX: <strong className="font-mono text-slate-800">(63) 3236-1818</strong>
                   </div>
                 </div>
               </div>

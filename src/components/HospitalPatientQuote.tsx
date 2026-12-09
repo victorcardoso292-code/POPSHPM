@@ -92,7 +92,7 @@ export const HospitalPatientQuote: React.FC<HospitalPatientQuoteProps> = ({
                 Quadra 401 Sul, Conj. 02, Lote 02, Edif. Palmas Medical Center, Andar Sub e Pav. 2, Sala 01, 201 e 202, CEP 77.015-558, Palmas, Tocantins
               </p>
               <p className="text-[11px] text-slate-500 m-0">
-                Central: (63) 3214-5000 • Setor de Orçamentos: <strong className="text-slate-700 font-bold">(63) 99989-1818</strong>
+                (63) 3236-1800 / (63) 3236-1830 • Setor de Orçamentos: <strong className="text-slate-700 font-bold">(63) 99989-1818</strong>
               </p>
             </div>
           </div>
